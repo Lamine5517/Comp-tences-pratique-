@@ -39,7 +39,8 @@ Le projet vise à :
 
 ## Documentation
 
-La spécification détaillée se trouve dans [`docs/copilote-administratif.md`](docs/copilote-administratif.md).
+- La spécification détaillée des skills se trouve dans [`docs/copilote-administratif.md`](docs/copilote-administratif.md).
+- La spécification des workflows et de leur orchestration se trouve dans [`docs/workflows-copilote.md`](docs/workflows-copilote.md).
 
 ## Convention de maturité
 
