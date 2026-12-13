@@ -1,0 +1,42 @@
+%% Machine à états commune des workflows du Copilote administratif
+%% Les transitions en pointillés représentent une intervention ou une décision humaine.
+flowchart LR
+    DRAFT["DRAFT\nBrouillon"] -->|Entrées et étapes définies| READY["READY\nPrêt"]
+    READY -->|Démarrage autorisé| RUNNING["RUNNING\nEn cours"]
+
+    RUNNING -->|Étape vérifiée\n/ étapes restantes| RUNNING
+    RUNNING -->|Action sensible détectée| REVIEW["REVIEW_REQUIRED\nValidation requise"]
+    RUNNING -->|Information manquante\nou intervention nécessaire| PAUSED["PAUSED\nEn pause"]
+    RUNNING -->|Erreur récupérable| RETRY{"Nouvelle tentative\nautorisée ?"}
+    RUNNING -->|Toutes les étapes vérifiées| COMPLETED["COMPLETED\nTerminé"]
+    RUNNING -->|Erreur non récupérable| FAILED["FAILED\nÉchec"]
+    RUNNING -->|Demande d'arrêt| CANCELLED["CANCELLED\nAnnulé"]
+
+    REVIEW -->|Confirmation accordée| RUNNING
+    REVIEW -->|Confirmation refusée| CANCELLED
+    REVIEW -->|Besoin d'information| PAUSED
+
+    PAUSED -->|Information reçue\net prérequis vérifiés| RUNNING
+    PAUSED -->|Abandon demandé| CANCELLED
+    PAUSED -->|Délai dépassé| FAILED
+
+    RETRY -->|Oui : compteur < limite| RUNNING
+    RETRY -->|Non : limite atteinte| FAILED
+
+    FAILED -->|Correction et reprise| READY
+    FAILED -->|Clôture du run| CANCELLED
+    COMPLETED -->|Nouvelle version du workflow| DRAFT
+
+    classDef preparation fill:#E8F1FF,stroke:#2563EB,color:#0F172A,stroke-width:1.5px;
+    classDef execution fill:#ECFDF5,stroke:#059669,color:#064E3B,stroke-width:1.5px;
+    classDef human fill:#FFF7ED,stroke:#EA580C,color:#7C2D12,stroke-width:1.5px;
+    classDef terminal fill:#F8FAFC,stroke:#475569,color:#0F172A,stroke-width:1.5px;
+    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px;
+
+    class DRAFT,READY preparation;
+    class RUNNING execution;
+    class REVIEW,PAUSED human;
+    class COMPLETED,FAILED,CANCELLED terminal;
+    class RETRY decision;
+
+    linkStyle default stroke:#64748B,stroke-width:1.2px;

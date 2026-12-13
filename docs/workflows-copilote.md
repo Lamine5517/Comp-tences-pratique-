@@ -4,6 +4,8 @@
 
 ## 1. Contrat commun d’exécution
 
+Le diagramme autonome est disponible dans [`workflow-state-machine.mmd`](workflow-state-machine.mmd).
+
 Chaque workflow doit être exécuté comme une machine à états :
 
 ```text
