@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copilote-administratif"
+version = "0.1.0"
+description = "Base testable du Copilote administratif"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "UNLICENSED"}
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
