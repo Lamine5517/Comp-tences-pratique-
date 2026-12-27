@@ -1,64 +1,50 @@
 # Copilote administratif — Skills Pack
 
-Collection de spécifications fonctionnelles pour concevoir un copilote administratif capable d’analyser des documents, préparer des formulaires, orchestrer des tâches et assister l’utilisateur dans ses activités bureautiques.
+Prototype contrôlé d'un copilote administratif destiné à réduire les tâches répétitives tout en conservant la validation humaine, la traçabilité et la maîtrise des données.
 
-> **Statut du projet : spécification fonctionnelle.**
-> Les skills décrits dans ce dépôt constituent un cadre de conception. Ils ne sont pas encore présentés comme des fonctionnalités implémentées ou garanties.
+> **Statut : prototype V1 limité en cours de validation.** Les compétences SK1, SK2, SK5 et SK8 disposent d'une première implémentation et de tests automatisés. Cela ne signifie pas qu'elles sont prêtes à l'usage professionnel.
 
-## Objectifs
+## Périmètre V1
 
-Le projet vise à :
+| Skill | Capacité disponible | Limites actuelles |
+|---|---|---|
+| SK1 — Lecteur de documents | Extraction de TXT, MD, CSV, JSON, DOCX et PDF | OCR, images et PPTX non pris en charge ; revue humaine des extractions |
+| SK2 — Remplisseur de formulaires | Mapping de champs, priorité des sources, détection de conflits | Pas de remplissage graphique de formulaires PDF ou Web |
+| SK5 — Générateur Office | Génération DOCX et XLSX | PPTX/PDF et aperçu visuel non disponibles |
+| SK8 — Assistant conversationnel | Planification déterministe et orchestration préparatoire | Pas de LLM, pas d'envoi, de signature ni d'action Web |
 
-- réduire les tâches administratives répétitives ;
-- extraire et structurer l’information contenue dans des documents ;
-- préparer des formulaires et documents à partir de données validées ;
-- automatiser des séquences d’actions avec contrôle humain ;
-- conserver une traçabilité des opérations et des validations.
+SK3 (signature), SK4 (actionneur Web), SK6 (planificateur) et SK7 (macros) restent spécifiés uniquement.
 
-## Principes de conception
+## Installation Windows
 
-1. **Validation humaine** : toute action engageante — envoi, signature, suppression, paiement ou modification irréversible — doit être confirmée par l’utilisateur.
-2. **Protection des données** : les documents, identifiants et informations personnelles doivent être traités selon les règles de confidentialité applicables.
-3. **Transparence** : chaque résultat doit indiquer les données utilisées, les champs incertains et les actions restant à effectuer.
-4. **Réversibilité** : les automatisations doivent privilégier la prévisualisation, l’annulation et la reprise sur erreur.
-5. **Traçabilité** : les actions importantes doivent produire un journal horodaté, sans exposer inutilement de données sensibles.
-6. **Périmètre explicite** : une capacité décrite dans une fiche n’est pas considérée comme disponible tant qu’elle n’est pas implémentée et testée.
+1. Installer Python 3.10 ou supérieur.
+2. Ouvrir PowerShell dans le dossier du dépôt.
+3. Exécuter `Set-ExecutionPolicy -Scope Process Bypass` si nécessaire.
+4. Lancer `./install.ps1`.
+5. Lancer les tests :
 
-## Skills prévues
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
-| # | Skill | Finalité |
-|---:|---|---|
-| 1 | Lecteur intelligent de documents | Extraire, classifier et résumer des documents. |
-| 2 | Remplisseur de formulaires | Préparer des formulaires à partir de données validées. |
-| 3 | Signature électronique | Préparer et suivre un circuit de signature. |
-| 4 | Actionneur Web | Exécuter des actions dans une interface avec confirmation. |
-| 5 | Générateur de documents Office | Produire des documents structurés à partir de modèles. |
-| 6 | Planificateur de tâches répétitives | Définir et suivre des tâches récurrentes. |
-| 7 | Enregistreur de macros | Capturer des séquences reproductibles et contrôlées. |
-| 8 | Assistant conversationnel | Comprendre les demandes et coordonner les autres skills. |
+## Principes de sécurité
+
+- Aucune donnée manquante n'est inventée.
+- Les valeurs historiques ne sont que des suggestions.
+- Les champs contradictoires restent en attente.
+- Les documents produits sont des brouillons à relire.
+- Aucune transmission, signature, publication, suppression ou paiement n'est exécuté par cette V1.
+- Ne pas utiliser de données personnelles ou financières réelles dans les tests automatisés.
 
 ## Documentation
 
-- La spécification détaillée des skills se trouve dans [`docs/copilote-administratif.md`](docs/copilote-administratif.md).
-- La spécification des workflows et de leur orchestration se trouve dans [`docs/workflows-copilote.md`](docs/workflows-copilote.md).
+- `docs/copilote-administratif.md` : spécification fonctionnelle de référence.
+- `docs/workflows-copilote.md` : workflows de conception.
+- `docs/architecture-technique-v1.md` : architecture et limites de l'implémentation.
+- `docs/plan-tests-acceptation-v1.md` : scénarios et critères d'acceptation.
 
-## Convention de maturité
+## Maturité
 
-Chaque skill doit être classé selon l’un des niveaux suivants :
+Les tests automatisés constituent une preuve technique limitée. Avant toute utilisation réelle, une installation Windows doit être vérifiée, les fichiers générés doivent être ouverts avec une suite bureautique, des documents représentatifs non sensibles doivent être testés et une revue sécurité/confidentialité doit être menée.
 
-- **Spécifié** : le comportement attendu est documenté ;
-- **Prototype** : une première version fonctionne sur un périmètre limité ;
-- **Testé** : le comportement est couvert par des tests reproductibles ;
-- **Prêt à l’usage** : la sécurité, les erreurs, la confidentialité et la documentation ont été vérifiées.
-
-## Prochaines étapes recommandées
-
-1. choisir un premier skill prioritaire ;
-2. définir ses entrées, sorties, erreurs et règles de validation ;
-3. créer un prototype limité et testable ;
-4. ajouter des tests avec des données non sensibles ;
-5. documenter les limites avant toute utilisation réelle.
-
-## Licence
-
-Aucune licence n’est encore définie. Ajouter un fichier `LICENSE` avant toute diffusion ou réutilisation publique du code.
+Aucune licence de diffusion n'est définie à ce stade.

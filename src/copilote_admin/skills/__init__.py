@@ -1,0 +1,1 @@
+"""Compétences du Copilote administratif."""
